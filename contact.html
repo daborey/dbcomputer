@@ -312,6 +312,33 @@
             transform: translateY(-2px);
         }
 
+        .footer-qr-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem auto 1.2rem;
+        }
+
+        .footer-qr {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .footer-qr-wrap {
+                gap: 1.2rem;
+            }
+
+            .footer-qr img {
+                width: 96px;
+                height: 96px;
+            }
+        }
+
         .footer {
             background: #1e2b37;
             color: #cdd9e5;
@@ -339,12 +366,12 @@
             opacity: 0.9;
         }
 
-        .footer-qr {
+        /* .footer-qr {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             margin: 1rem auto 1.2rem;
-        }
+        } */
 
         .footer-qr img {
             width: 110px;
@@ -460,10 +487,10 @@
             </a>
 
             <div class="nav-right">
-                <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener noreferrer"
+                <!-- <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener noreferrer"
                     class="nav-qr" title="Open Telegram link" aria-label="Open Telegram link">
                     <img src="a1.jpg" alt="QR code">
-                </a>
+                </a> -->
 
                 <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
 
@@ -512,11 +539,10 @@
 
             <!-- ===== Telegram QR (new) ===== -->
             <div class="telegram-qr">
-                <a href="" rel="noopener noreferrer"
-                    title="Open Our website">
-                    <img src="a1.jpg" alt="Open our website QR code">
+                <a href="" rel="noopener noreferrer" title="Open Our website">
+                    <img src="telegramqr.jpg" alt="Open our telegram QR code">
                 </a>
-                <div class="telegram-qr-label" data-i18n="qr_label">Scan to chat with us on Telegram</div>
+                <div class="telegram-qr-label" data-i18n="telegram_qr_label">Scan to chat with us on Telegram</div>
             </div>
 
             <div style="text-align:center; margin-top:1.2rem;">
@@ -538,12 +564,20 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-qr">
-            <a href="" rel="noopener noreferrer"
-                title="Open Telegram link">
-                <img src="a1.jpg" alt="QR code to Telegram support">
-            </a>
-            <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+        <div class="footer-qr-wrap">
+            <div class="footer-qr">
+                <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener noreferrer"
+                    title="Open Telegram link">
+                    <img src="telegramqr.jpg" alt="Telegram QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_telegram">Scan for Telegram</div>
+            </div>
+            <div class="footer-qr">
+                <a href="index.html" rel="noopener noreferrer" title="Open our website">
+                    <img src="a1.jpg" alt="Website QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+            </div>
         </div>
 
         <p>
@@ -603,7 +637,9 @@
                     map_note: "Location shown is approximate — exact coordinates will be updated.",
                     footer_copy: "© 2025 DB Computer. All rights reserved.",
                     qr_label: "Scan to visit our website",
-                    telegram_qr_label: "Scan to chat with us on Telegram"
+                    telegram_qr_label: "Scan to chat with us on Telegram",
+                    qr_label: "Scan to visit our website",
+                    qr_telegram: "Scan for Telegram"
                 },
                 km: {
                     nav_home: "ទំព័រដើម",
@@ -619,7 +655,9 @@
                     map_note: "ទីតាំងខាងលើគឺប្រហាក់ប្រហែល — កូអរដោនេពិតប្រាកដនឹងធ្វើបច្ចុប្បន្នភាពនៅពេលក្រោយ។",
                     footer_copy: "© 2025 DB Computer ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។",
                     qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង",
-                    telegram_qr_label: "ស្កេនដើម្បីជជែកជាមួយយើងតាម តេលេក្រាម"
+                    telegram_qr_label: "ស្កេនដើម្បីជជែកជាមួយយើងតាម តេលេក្រាម",
+                    qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង",
+                    qr_telegram: "ស្កេនដើម្បីទំនាក់ទំនងតេលេក្រាម"
                 }
             };
 

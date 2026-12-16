@@ -266,6 +266,33 @@
             transform: translateY(-2px);
         }
 
+        .footer-qr-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem auto 1.2rem;
+        }
+
+        .footer-qr {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .footer-qr-wrap {
+                gap: 1.2rem;
+            }
+
+            .footer-qr img {
+                width: 96px;
+                height: 96px;
+            }
+        }
+
         .footer {
             background: #1e2b37;
             color: #cdd9e5;
@@ -293,12 +320,12 @@
             opacity: 0.9;
         }
 
-        .footer-qr {
+        /* .footer-qr {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             margin: 1rem auto 1.2rem;
-        }
+        } */
 
         .footer-qr img {
             width: 110px;
@@ -411,10 +438,10 @@
             </a>
 
             <div class="nav-right">
-                <a href="" rel="noopener noreferrer"
+                <!-- <a href="" rel="noopener noreferrer"
                     class="nav-qr" title="Open Telegram link" aria-label="Open Our Website">
                     <img src="a1.jpg" alt="QR code">
-                </a>
+                </a> -->
 
                 <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
 
@@ -496,12 +523,20 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-qr">
-            <a href="" rel="noopener noreferrer"
-                title="Open Telegram link">
-                <img src="a1.jpg" alt="Open our website QR code">
-            </a>
-            <div class="footer-qr-label" data-i18n="qr_label">ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង</div>
+        <div class="footer-qr-wrap">
+            <div class="footer-qr">
+                <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener noreferrer"
+                    title="Open Telegram link">
+                    <img src="telegramqr.jpg" alt="Telegram QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_telegram">Scan for Telegram</div>
+            </div>
+            <div class="footer-qr">
+                <a href="index.html" rel="noopener noreferrer" title="Open our website">
+                    <img src="a1.jpg" alt="Website QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+            </div>
         </div>
 
         <p>
@@ -567,7 +602,8 @@
                     v4_text: "Simple warranty help and after-sales support when you need it.",
                     btn_telegram: "Chat with us on Telegram",
                     footer_copy: "© 2025 DB Computer. All rights reserved.",
-                    qr_label: "Scan to visit our website"
+                    qr_label: "Scan to visit our website",
+                    qr_telegram: "Scan for Telegram"
                 },
                 km: {
                     nav_home: "ទំព័រដើម",
@@ -589,7 +625,8 @@
                     v4_text: "ជំនួយការធានាដ៏សាមញ្ញ និងការគាំទ្រក្រោយការលក់ នៅពេលអ្នកត្រូវការ។",
                     btn_telegram: "ជជែកជាមួយយើងតាម តេលេក្រាម",
                     footer_copy: "© 2025 DB Computer ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។",
-                    qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង"
+                    qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង",
+                    qr_telegram: "ស្កេនដើម្បីទំនាក់ទំនងតេលេក្រាម"
                 }
             };
 

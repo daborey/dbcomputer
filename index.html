@@ -359,6 +359,33 @@
             pointer-events: none;
         }
 
+        .footer-qr-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem auto 1.2rem;
+        }
+
+        .footer-qr {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+        }
+
+        @media (max-width: 480px) {
+            .footer-qr-wrap {
+                gap: 1.2rem;
+            }
+
+            .footer-qr img {
+                width: 96px;
+                height: 96px;
+            }
+        }
+
         .footer {
             background: #1e2b37;
             color: #cdd9e5;
@@ -386,12 +413,12 @@
             opacity: 0.9;
         }
 
-        .footer-qr {
+        /* .footer-qr {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             margin: 1rem auto 1.2rem;
-        }
+        } */
 
         .footer-qr img {
             width: 110px;
@@ -543,10 +570,10 @@
             </a>
 
             <div class="nav-right">
-                <a href="" rel="noopener noreferrer"
+                <!-- <a href="" rel="noopener noreferrer"
                     class="nav-qr" title="Open Telegram link" aria-label="Open our website">
                     <img src="a1.jpg" alt="QR code">
-                </a>
+                </a> -->
 
                 <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
 
@@ -668,12 +695,20 @@
     </main>
 
     <footer class="footer">
-        <div class="footer-qr">
-            <a href="" rel="noopener noreferrer"
-                title="Open Telegram link">
-                <img src="a1.jpg" alt="Open our website QR code">
-            </a>
-            <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+        <div class="footer-qr-wrap">
+            <div class="footer-qr">
+                <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener noreferrer"
+                    title="Open Telegram link">
+                    <img src="telegramqr.jpg" alt="Telegram QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_telegram">Scan for Telegram</div>
+            </div>
+            <div class="footer-qr">
+                <a href="index.html" rel="noopener noreferrer" title="Open our website">
+                    <img src="a1.jpg" alt="Website QR code">
+                </a>
+                <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+            </div>
         </div>
 
         <p>
@@ -714,8 +749,34 @@
 
             // ===== LANGUAGE SWITCH =====
             const translations = {
-                en: { nav_home: "Home", nav_about: "About", nav_contacts: "Contacts", section_title: "Our products (10) — click any to open Telegram", buy_btn: "Contact to Telegram to buy", p1: "1 USB Type-C", p2: "2 USB Micro", p3: "3 USB Lighning Iphone", p4: "4 12W Adapter", p5: "5 3.5mm jack earphones", p6: "6 Car Adaptor 20W", p7: "7 Type-C Lightning Iphone", p8: "8 20W Type-C Adapter", p9: "9 3-USB Type-C Lightning Micro", p10: "10 Type-C Type-C", p11: "11 Type-C Earphones", p12: "12 Bluetooth Earbuds", footer_copy: "© 2025 DB Computer. All rights reserved.", currency_khr: "KHR", currency_usd: "USD", qr_label: "Scan to visit our website" },
-                km: { nav_home: "ទំព័រដើម", nav_about: "អំពីយើង", nav_contacts: "ទំនាក់ទំនង", section_title: "ផលិតផលរបស់យើង (10) — ចុចលើផលិតផលណាមួយដើម្បីបើក តេលេក្រាម", buy_btn: "ទំនាក់ទំនងតាម តេលេក្រាម ដើម្បីទិញ", p1: "1 ដុយយូអេសប៊ីថែបស៊ី", p2: "2 ដុយមៃក្រូ", p3: "3 ដុយយូអេសប៊ីអាយហ្វូន", p4: "4 ដុំសាក១២វ៉ាត់", p5: "5 កាសឌុយមូល", p6: "6 ដុយកន្ទុយបារី", p7: "7 ដុយថែបស៊ីអាយហ្វូន", p8: "8 ដុំសាក២០វ៉ាត់", p9: "9 ដុយខ្សែ៣", p10: "10 ដុយថែបស៊ីថែបស៊ី", p11: "11 កាសថែបសុី", p12: "12 កាសប៊្លូធូរ", footer_copy: "© 2025 DB Computer ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។", currency_khr: "រៀល", currency_usd: "ដុល្លារ", qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង" }
+                en: {
+                    nav_home: "Home", nav_about: "About", nav_contacts: "Contacts",
+                    section_title: "Our products (10) — click any to open Telegram",
+                    buy_btn: "Contact to Telegram to buy",
+                    p1: "1 USB Type-C", p2: "2 USB Micro", p3: "3 USB Lighning Iphone",
+                    p4: "4 12W Adapter", p5: "5 3.5mm jack earphones", p6: "6 Car Adaptor 20W",
+                    p7: "7 Type-C Lightning Iphone", p8: "8 20W Type-C Adapter",
+                    p9: "9 3-USB Type-C Lightning Micro", p10: "10 Type-C Type-C",
+                    p11: "11 Type-C Earphones", p12: "12 Bluetooth Earbuds",
+                    footer_copy: "© 2025 DB Computer. All rights reserved.",
+                    currency_khr: "KHR", currency_usd: "USD",
+                    qr_label: "Scan to visit our website",
+                    qr_telegram: "Scan for Telegram"
+                },
+                km: {
+                    nav_home: "ទំព័រដើម", nav_about: "អំពីយើង", nav_contacts: "ទំនាក់ទំនង",
+                    section_title: "ផលិតផលរបស់យើង (10) — ចុចលើផលិតផលណាមួយដើម្បីបើក តេលេក្រាម",
+                    buy_btn: "ទំនាក់ទំនងតាម តេលេក្រាម ដើម្បីទិញ",
+                    p1: "1 ដុយយូអេសប៊ីថែបស៊ី", p2: "2 ដុយមៃក្រូ", p3: "3 ដុយយូអេសប៊ីអាយហ្វូន",
+                    p4: "4 ដុំសាក១២វ៉ាត់", p5: "5 កាសឌុយមូល", p6: "6 ដុយកន្ទុយបារី",
+                    p7: "7 ដុយថែបស៊ីអាយហ្វូន", p8: "8 ដុំសាក២០វ៉ាត់",
+                    p9: "9 ដុយខ្សែ៣", p10: "10 ដុយថែបស៊ីថែបស៊ី",
+                    p11: "11 កាសថែបសុី", p12: "12 កាសប៊្លូធូរ",
+                    footer_copy: "© 2025 DB Computer ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។",
+                    currency_khr: "រៀល", currency_usd: "ដុល្លារ",
+                    qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង",
+                    qr_telegram: "ស្កេនដើម្បីទំនាក់ទំនងតេលេក្រាម"
+                }
             };
             let currentLang = 'km';
             const langToggle = document.getElementById('langToggle');
