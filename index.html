@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="km">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>DB Computer</title>
+    <link rel="icon" href="logo.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="logo180.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f9f9f9;
+            color: #1e1e1e;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 0.5rem;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.3px;
+            color: #0b2b40;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #2b7a78;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: contain;
+            display: block;
+            background: #ffffff;
+            border: 1px solid #e3edf0;
+            padding: 2px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-left: auto;
+        }
+
+        .nav-qr {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-qr img {
+            width: 64px;
+            height: 64px;
+            border-radius: 8px;
+            border: 1px solid #d6e3e8;
+            background: #ffffff;
+            padding: 3px;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-qr img:hover {
+            transform: scale(1.06);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .lang-toggle {
+            background: #eef6f6;
+            border: 1px solid #cfe3e2;
+            color: #1e4a5f;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 1rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s, border-color 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .lang-toggle:hover {
+            background: #2b7a78;
+            color: #ffffff;
+            border-color: #2b7a78;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.9rem;
+            cursor: pointer;
+            color: #1e1e1e;
+            padding: 0.2rem 0.5rem;
+            line-height: 1;
+            transition: color 0.2s;
+        }
+
+        .menu-toggle:hover {
+            color: #2b7a78;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d3e50;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s, border-color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #2b7a78;
+            border-bottom-color: #2b7a78;
+        }
+
+        .nav-links a.active {
+            color: #2b7a78;
+            border-bottom-color: #2b7a78;
+        }
+
+        /* ===== SLIDER ===== */
+        .slider {
+            position: relative;
+            width: 100%;
+            max-width: 1300px;
+            margin: 1.5rem auto 0;
+            padding: 0 1.2rem;
+        }
+
+        .slider-track {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+            background: #eef3f6;
+        }
+
+        .slider-slides {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s ease;
+        }
+
+        .slider-slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+        }
+
+        .slider-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            color: #1e4a5f;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 5;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .slider-arrow:hover {
+            background: #ffffff;
+            transform: translateY(-50%) scale(1.06);
+        }
+
+        .slider-arrow.prev {
+            left: 12px;
+        }
+
+        .slider-arrow.next {
+            right: 12px;
+        }
+
+        .slider-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 5;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .slider-dot.active {
+            background: #ffffff;
+            transform: scale(1.25);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto;
+            padding: 0 1.2rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            color: #0b2b40;
+            letter-spacing: -0.02em;
+            border-left: 5px solid #2b7a78;
+            padding-left: 1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+            padding: 1.5rem 1.2rem 1.8rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 28px rgba(0, 0, 0, 0.07);
+        }
+
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f4f9fc;
+            border: 1px solid #eef3f6;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #1e2b37;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #2b7a78;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+
+        .product-btn {
+            background: #eef6f6;
+            border: none;
+            color: #1e4a5f;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            margin-top: auto;
+            width: 100%;
+            max-width: 200px;
+            letter-spacing: 0.3px;
+            pointer-events: none;
+        }
+
+        .footer {
+            background: #1e2b37;
+            color: #cdd9e5;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+            border-top: 4px solid #2b7a78;
+        }
+
+        .footer a {
+            color: #9fc9c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .footer a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        .footer-qr {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 1rem auto 1.2rem;
+        }
+
+        .footer-qr img {
+            width: 110px;
+            height: 110px;
+            border-radius: 12px;
+            background: #ffffff;
+            padding: 6px;
+            border: 1px solid #2b7a78;
+            display: block;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .footer-qr img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        }
+
+        .footer-qr-label {
+            font-size: 0.75rem;
+            color: #9fc9c7;
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 639px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 1.2rem 0 0.6rem;
+                margin-top: 0.5rem;
+                border-top: 1px solid #eaeef2;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 0.7rem 0.5rem;
+                font-size: 1.1rem;
+                border-bottom: 1px solid #f0f4f8;
+                border-radius: 8px;
+            }
+
+            .nav-links a:hover {
+                background: #f4f9fc;
+                border-bottom-color: transparent;
+            }
+
+            .nav-links a.active {
+                background: #eef6f6;
+            }
+
+            .container {
+                margin: 1.5rem auto;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .product-card {
+                padding: 1.8rem 1rem;
+            }
+
+            .nav-right {
+                margin-left: auto;
+                gap: 0.5rem;
+            }
+
+            .nav-qr img {
+                width: 54px;
+                height: 54px;
+            }
+
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .logo img {
+                width: 34px;
+                height: 34px;
+            }
+
+            .slider {
+                padding: 0 0.8rem;
+                margin-top: 1rem;
+            }
+
+            .slider-track {
+                aspect-ratio: 16 / 10;
+                border-radius: 14px;
+            }
+
+            .slider-arrow {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+
+            .slider-arrow.prev {
+                left: 8px;
+            }
+
+            .slider-arrow.next {
+                right: 8px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a class="logo" id="logoBtn" href="index.html" aria-label="Shop home">
+                <img src="logo.jpg" alt="Shop logo">
+                DB Computer
+            </a>
+
+            <div class="nav-right">
+                <a href="" rel="noopener noreferrer"
+                    class="nav-qr" title="Open Telegram link" aria-label="Open our website">
+                    <img src="a1.jpg" alt="QR code">
+                </a>
+
+                <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+                <li><a href="about-us.html" data-i18n="nav_about">About</a></li>
+                <li><a href="contact.html" data-i18n="nav_contacts">Contacts</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ===== SLIDER ===== -->
+    <section class="slider" aria-label="Promotion banner slider">
+        <div class="slider-track" id="sliderTrack">
+            <div class="slider-slides" id="sliderSlides"></div>
+            <button class="slider-arrow prev" id="sliderPrev" aria-label="Previous slide">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="slider-arrow next" id="sliderNext" aria-label="Next slide">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="slider-dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+    <main class="container" id="productsPage">
+        <h2 class="section-title" data-i18n="section_title">Our products (10) — click any to open Telegram</h2>
+        <div class="products-grid" id="productGrid">
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="10000" data-usd="2.5">
+                <div class="product-img"><img src="1.jpg" alt="Wireless Headphones" loading="lazy"></div>
+                <div class="product-name" data-i18n="p1">Wireless Headphones</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="10000" data-usd="2.5">
+                <div class="product-img"><img src="2.jpg" alt="Smartphone X" loading="lazy"></div>
+                <div class="product-name" data-i18n="p2">Smartphone X</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="10000" data-usd="2.5">
+                <div class="product-img"><img src="3.jpg" alt="UltraBook Pro" loading="lazy"></div>
+                <div class="product-name" data-i18n="p3">UltraBook Pro</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="10000" data-usd="2.5">
+                <div class="product-img"><img src="4.jpg" alt="Smart Watch" loading="lazy"></div>
+                <div class="product-name" data-i18n="p4">Smart Watch</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="10000" data-usd="2.5">
+                <div class="product-img"><img src="5.jpg" alt="DSLR Camera" loading="lazy"></div>
+                <div class="product-name" data-i18n="p5">DSLR Camera</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="6.jpg" alt="Tablet Air" loading="lazy"></div>
+                <div class="product-name" data-i18n="p6">Tablet Air</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="7.jpg" alt="Game Controller" loading="lazy"></div>
+                <div class="product-name" data-i18n="p7">Game Controller</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="8.jpg" alt="Wireless Mouse" loading="lazy"></div>
+                <div class="product-name" data-i18n="p8">Wireless Mouse</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="9.jpg" alt="Mechanical Keyboard" loading="lazy"></div>
+                <div class="product-name" data-i18n="p9">Mechanical Keyboard</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="10.jpg" alt="4K Monitor" loading="lazy"></div>
+                <div class="product-name" data-i18n="p10">4K Monitor</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="20000" data-usd="5">
+                <div class="product-img"><img src="11.jpg" alt="4K Monitor" loading="lazy"></div>
+                <div class="product-name" data-i18n="p11">4K Monitor</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+            <a href="https://t.me/dbcomputershopsupport?direct" target="_blank" rel="noopener" class="product-card"
+                data-khr="44000" data-usd="11">
+                <div class="product-img"><img src="12.jpg" alt="4K Monitor" loading="lazy"></div>
+                <div class="product-name" data-i18n="p12">4K Monitor</div>
+                <div class="product-price" data-price></div>
+                <button class="product-btn" data-i18n="buy_btn">Contact to Telegram to buy</button>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-qr">
+            <a href="" rel="noopener noreferrer"
+                title="Open Telegram link">
+                <img src="a1.jpg" alt="Open our website QR code">
+            </a>
+            <div class="footer-qr-label" data-i18n="qr_label">Scan to visit our website</div>
+        </div>
+
+        <p>
+            <a href="index.html" data-i18n="nav_home">Home</a> ·
+            <a href="about-us.html" data-i18n="nav_about">About</a> ·
+            <a href="contact.html" data-i18n="nav_contacts">Contacts</a>
+        </p>
+        <p data-i18n="footer_copy">© 2025 DB Computer. All rights reserved</p>
+    </footer>
+
+    <script>
+        (function () {
+            // ===== HAMBURGER =====
+            const toggleBtn = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            if (toggleBtn && navLinks) {
+                toggleBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const isActive = navLinks.classList.toggle('active');
+                    toggleBtn.setAttribute('aria-expanded', isActive);
+                    const icon = toggleBtn.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('fa-bars', !isActive);
+                        icon.classList.toggle('fa-times', isActive);
+                    }
+                });
+                navLinks.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        if (window.innerWidth <= 639) {
+                            navLinks.classList.remove('active');
+                            toggleBtn.setAttribute('aria-expanded', 'false');
+                            const icon = toggleBtn.querySelector('i');
+                            if (icon) { icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }
+                        }
+                    });
+                });
+            }
+
+            // ===== LANGUAGE SWITCH =====
+            const translations = {
+                en: { nav_home: "Home", nav_about: "About", nav_contacts: "Contacts", section_title: "Our products (10) — click any to open Telegram", buy_btn: "Contact to Telegram to buy", p1: "1 USB Type-C", p2: "2 USB Micro", p3: "3 USB Lighning Iphone", p4: "4 12W Adapter", p5: "5 3.5mm jack earphones", p6: "6 Car Adaptor 20W", p7: "7 Type-C Lightning Iphone", p8: "8 20W Type-C Adapter", p9: "9 3-USB Type-C Lightning Micro", p10: "10 Type-C Type-C", p11: "11 Type-C Earphones", p12: "12 Bluetooth Earbuds", footer_copy: "© 2025 DB Computer. All rights reserved.", currency_khr: "KHR", currency_usd: "USD", qr_label: "Scan to visit our website" },
+                km: { nav_home: "ទំព័រដើម", nav_about: "អំពីយើង", nav_contacts: "ទំនាក់ទំនង", section_title: "ផលិតផលរបស់យើង (10) — ចុចលើផលិតផលណាមួយដើម្បីបើក តេលេក្រាម", buy_btn: "ទំនាក់ទំនងតាម តេលេក្រាម ដើម្បីទិញ", p1: "1 ដុយយូអេសប៊ីថែបស៊ី", p2: "2 ដុយមៃក្រូ", p3: "3 ដុយយូអេសប៊ីអាយហ្វូន", p4: "4 ដុំសាក១២វ៉ាត់", p5: "5 កាសឌុយមូល", p6: "6 ដុយកន្ទុយបារី", p7: "7 ដុយថែបស៊ីអាយហ្វូន", p8: "8 ដុំសាក២០វ៉ាត់", p9: "9 ដុយខ្សែ៣", p10: "10 ដុយថែបស៊ីថែបស៊ី", p11: "11 កាសថែបសុី", p12: "12 កាសប៊្លូធូរ", footer_copy: "© 2025 DB Computer ។ រក្សាសិទ្ធិគ្រប់យ៉ាង។", currency_khr: "រៀល", currency_usd: "ដុល្លារ", qr_label: "ស្កេនដើម្បីចូលមើលគេហទំព័ររបស់យើង" }
+            };
+            let currentLang = 'km';
+            const langToggle = document.getElementById('langToggle');
+
+            function formatNumber(n) { return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+            function renderPrices(lang) {
+                const dict = translations[lang];
+                document.querySelectorAll('.product-card').forEach(card => {
+                    const khr = parseFloat(card.dataset.khr);
+                    const usd = parseFloat(card.dataset.usd);
+                    const priceEl = card.querySelector('[data-price]');
+                    if (!priceEl) return;
+                    const khrText = formatNumber(Math.round(khr)) + " " + dict.currency_khr;
+                    const usdText = "$" + usd.toFixed(2) + " " + dict.currency_usd;
+                    priceEl.textContent = (lang === 'km') ? (khrText + " · " + usdText) : (usdText + " · " + khrText);
+                });
+            }
+
+            function applyLanguage(lang) {
+                const dict = translations[lang];
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) el.textContent = dict[key];
+                });
+                renderPrices(lang);
+                langToggle.textContent = lang === 'km' ? 'EN' : 'ខ្មែរ';
+                document.documentElement.lang = lang;
+                currentLang = lang;
+            }
+
+            langToggle.addEventListener('click', function () {
+                applyLanguage(currentLang === 'km' ? 'en' : 'km');
+            });
+
+            applyLanguage('km');
+
+            // ===== SLIDER (loop-based) =====
+            const slides = ["cover1.jpg", "cover2.jpg"]; // ← ADD NEW SLIDES HERE
+
+            const sliderSlides = document.getElementById('sliderSlides');
+            const sliderDots = document.getElementById('sliderDots');
+            const sliderPrev = document.getElementById('sliderPrev');
+            const sliderNext = document.getElementById('sliderNext');
+            const sliderTrack = document.getElementById('sliderTrack');
+
+            let currentSlide = 0;
+            let autoTimer = null;
+            const AUTO_DELAY = 4000;      // auto-play every 4s
+            const MANUAL_PAUSE = 6000;    // pause auto-play for 6s after manual click
+
+            // Build slides from the array (loop)
+            slides.forEach((src, i) => {
+                const slide = document.createElement('div');
+                slide.className = 'slider-slide';
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = 'Slide ' + (i + 1);
+                img.loading = (i === 0) ? 'eager' : 'lazy';
+                slide.appendChild(img);
+                sliderSlides.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+                dot.addEventListener('click', () => { goToSlide(i); manualPause(); });
+                sliderDots.appendChild(dot);
+            });
+
+            function render() {
+                sliderSlides.style.transform = `translateX(-${currentSlide * 100}%)`;
+                sliderDots.querySelectorAll('.slider-dot').forEach((d, i) => {
+                    d.classList.toggle('active', i === currentSlide);
+                });
+            }
+
+            function goToSlide(i) {
+                currentSlide = (i + slides.length) % slides.length;
+                render();
+            }
+
+            function nextSlide() { goToSlide(currentSlide + 1); }
+            function prevSlide() { goToSlide(currentSlide - 1); }
+
+            // Auto-play
+            function startAuto() {
+                stopAuto();
+                autoTimer = setInterval(nextSlide, AUTO_DELAY);
+            }
+            function stopAuto() {
+                if (autoTimer) { clearInterval(autoTimer); autoTimer = null; }
+            }
+            // Manual override: pause auto, restart after delay
+            let manualTimer = null;
+            function manualPause() {
+                stopAuto();
+                if (manualTimer) clearTimeout(manualTimer);
+                manualTimer = setTimeout(startAuto, MANUAL_PAUSE);
+            }
+
+            sliderPrev.addEventListener('click', () => { prevSlide(); manualPause(); });
+            sliderNext.addEventListener('click', () => { nextSlide(); manualPause(); });
+
+            // Optional: pause on hover (nice UX)
+            sliderTrack.addEventListener('mouseenter', stopAuto);
+            sliderTrack.addEventListener('mouseleave', startAuto);
+
+            // Init
+            render();
+            if (slides.length > 1) startAuto();
+        })();
+    </script>
+</body>
+
+</html>
